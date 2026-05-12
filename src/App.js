@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import Pcard from "./Pcard";
+const App=()=>
+{
+ 
+   let items=[{"code":101,"price":200,qty:20},
+    {"code":102,"price":100,qty:10},
+    {"code":103,"price":900,qty:90},
+    {"code":104,"price":200,qty:20}
+   ]
+ 
+    return(<>
+   
+     <h1> Products</h1>
+{
+    items.map((i)=>
+   
+          <Pcard code={i.code} price={i.price}  qty={i.qty}/>
+ 
+    )
 }
-
+   
+    </>)
+}
 export default App;
